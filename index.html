@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Bot Control Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <main id="main-content">
+            <section id="dashboard-tab" class="tab-content active">
+                <h2>Dashboard</h2>
+                <div class="form-group">
+                    <label for="bot-token">Bot Token</label>
+                    <input type="password" id="bot-token" placeholder="Enter your bot token">
+                </div>
+                <div class="quick-commands">
+                    <button class="btn" data-command="/start">/start</button>
+                    <button class="btn" data-command="/help">/help</button>
+                </div>
+                <div class="form-group">
+                    <label for="custom-message">Send Custom Message</label>
+                    <textarea id="custom-message" placeholder="Type your message..."></textarea>
+                    <button id="send-message-btn" class="btn">Send</button>
+                </div>
+            </section>
+            <section id="commands-tab" class="tab-content">
+                <h2>Commands</h2>
+                <div class="command-creator">
+                    <input type="text" id="command-trigger" placeholder="Command trigger (e.g., /hello)">
+                    <textarea id="command-message" placeholder="Command message"></textarea>
+                    <input type="text" id="command-buttons" placeholder="Inline buttons (JSON format)">
+                    <button id="save-command-btn" class="btn">Save Command</button>
+                </div>
+                <div id="saved-commands"></div>
+            </section>
+            <section id="logs-tab" class="tab-content">
+                <h2>Logs</h2>
+                <div id="logs-container"></div>
+            </section>
+            <section id="settings-tab" class="tab-content">
+                <h2>Settings</h2>
+                <div class="setting">
+                    <label for="theme-toggle">Dark Mode</label>
+                    <input type="checkbox" id="theme-toggle" checked>
+                </div>
+                <div class="form-group">
+                    <label for="chat-ids">Saved Chat IDs</label>
+                    <textarea id="chat-ids" placeholder="Enter chat IDs, one per line"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="proxy-url">API Proxy URL</label>
+                    <input type="text" id="proxy-url" placeholder="Optional proxy URL">
+                </div>
+                <button id="save-settings-btn" class="btn">Save Settings</button>
+            </section>
+        </main>
+        <nav id="bottom-nav">
+            <button class="nav-btn active" data-tab="dashboard-tab">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-btn" data-tab="commands-tab">
+                <i class="fas fa-terminal"></i>
+                <span>Commands</span>
+            </button>
+            <button class="nav-btn" data-tab="logs-tab">
+                <i class="fas fa-file-alt"></i>
+                <span>Logs</span>
+            </button>
+            <button class="nav-btn" data-tab="settings-tab">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </button>
+        </nav>
+    </div>
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>
